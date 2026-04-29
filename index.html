@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Beauty | Premium E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-left">
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+                <a href="#" class="logo">AURA</a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Shop</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#" onclick="event.preventDefault(); document.getElementById('track-modal').classList.add('active');"><i class="fas fa-truck-fast" style="margin-right: 5px;"></i> Track Order</a></li>
+                <li><a href="#" class="nav-login-btn" onclick="event.preventDefault(); document.getElementById('login-modal').classList.add('active');"><i class="far fa-user" style="margin-right: 5px;"></i> Login</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <i class="fas fa-search search-icon"></i>
+                    <div class="search-results" id="search-results"></div>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="wishlist-btn" id="header-wishlist-btn" title="Wishlist"><i class="far fa-heart"></i> <span class="badge" id="wishlist-count">0</span></button>
+                <button class="cart-btn" id="cart-btn" title="Cart"><i class="fas fa-shopping-bag"></i> <span class="badge" id="cart-count">0</span></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar Popup -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically injected here via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar Popup -->
+    <div class="wishlist-sidebar" id="wishlist-sidebar">
+        <div class="cart-header">
+            <h2>Your Wishlist</h2>
+            <button class="close-cart" id="close-wishlist"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="wishlist-items">
+            <!-- Wishlist items will be dynamically injected here via JS -->
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quick-view-modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+            <div class="modal-body" id="modal-body">
+                <!-- Content dynamically injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal" onclick="if(event.target === this) this.classList.remove('active')">
+        <div class="modal-content" style="max-width: 400px; padding: 40px; transform: scale(1) translateY(0);">
+            <button class="close-modal" onclick="document.getElementById('login-modal').classList.remove('active')"><i class="fas fa-times"></i></button>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <h2 style="font-size: 2rem; color: var(--text-dark);">Welcome Back</h2>
+                <p style="color: var(--text-light); margin-top: 5px;">Login to access your Aura account</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Login successful!'); document.getElementById('login-modal').classList.remove('active');">
+                <div style="margin-bottom: 20px; text-align: left;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dark); font-weight: 500;">Email Address</label>
+                    <input type="email" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-main); color: var(--text-dark); outline: none; font-family: inherit;" placeholder="Enter your email">
+                </div>
+                <div style="margin-bottom: 25px; text-align: left;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dark); font-weight: 500;">Password</label>
+                    <input type="password" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-main); color: var(--text-dark); outline: none; font-family: inherit;" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; border-radius: 8px;">Login</button>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem; font-weight: 500;">Forgot Password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div class="modal-overlay" id="track-modal" onclick="if(event.target === this) this.classList.remove('active')">
+        <div class="modal-content" style="max-width: 450px; padding: 40px; transform: scale(1) translateY(0);">
+            <button class="close-modal" onclick="document.getElementById('track-modal').classList.remove('active')"><i class="fas fa-times"></i></button>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-box-open"></i></div>
+                <h2 style="font-size: 2rem; color: var(--text-dark);">Track Your Order</h2>
+                <p style="color: var(--text-light); margin-top: 5px;">Enter your order details below</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Tracking information sent to your email!'); document.getElementById('track-modal').classList.remove('active');">
+                <div style="margin-bottom: 20px; text-align: left;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dark); font-weight: 500;">Order Number</label>
+                    <input type="text" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-main); color: var(--text-dark); outline: none; font-family: inherit;" placeholder="e.g. #AURA123456">
+                </div>
+                <div style="margin-bottom: 25px; text-align: left;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dark); font-weight: 500;">Email Address</label>
+                    <input type="email" required style="width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-main); color: var(--text-dark); outline: none; font-family: inherit;" placeholder="Used during checkout">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; border-radius: 8px;">Track Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your True Radiance</h1>
+            <p>Premium beauty products crafted with natural ingredients for a flawless, natural look.</p>
+            <a href="#products" class="btn btn-primary">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="categories section container" id="categories">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Find exactly what your skin needs.</p>
+        </div>
+        <div class="category-grid">
+            <div class="category-card" data-category="skincare">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800" alt="Skincare">
+                <div class="category-overlay"></div>
+                <h3>Skincare</h3>
+            </div>
+            <div class="category-card" data-category="makeup">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=800" alt="Makeup">
+                <div class="category-overlay"></div>
+                <h3>Makeup</h3>
+            </div>
+            <div class="category-card" data-category="haircare">
+                <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&q=80&w=800" alt="Haircare">
+                <div class="category-overlay"></div>
+                <h3>Haircare</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Listing Grid -->
+    <section class="products section container" id="products">
+        <div class="section-header">
+            <h2 class="section-title">Trending Products</h2>
+            <p class="section-subtitle">Our most loved beauty essentials this season.</p>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="skincare">Skincare</button>
+            <button class="filter-btn" data-filter="makeup">Makeup</button>
+            <button class="filter-btn" data-filter="haircare">Haircare</button>
+        </div>
+        
+        <div class="product-grid" id="product-grid">
+            <!-- Products dynamically injected via JS -->
+        </div>
+    </section>
+
+    <!-- Offers / Discounts Section -->
+    <section class="offers section" id="offers">
+        <div class="container offers-container">
+            <div class="offer-content">
+                <span class="offer-badge">Limited Time</span>
+                <h2>Summer Glow Collection</h2>
+                <p>Get up to 30% off on all summer essentials. Hydrate, protect, and shine.</p>
+                <a href="#products" class="btn btn-secondary">Explore Offers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <a href="#" class="logo">AURA</a>
+                <p>Elevating beauty through premium, sustainable, and cruelty-free products for every skin type.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Shop All</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Beauty E-Commerce. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>
